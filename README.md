@@ -1,119 +1,103 @@
-# 🧠 Medical Image Compression and Fusion Using PCA
+# Medical Image Fusion using PCA and SVD
 
-**Python • Streamlit • OpenCV • NumPy • PCA • Medical Image Processing • Computer Vision**
-
-A Streamlit-based application for **medical image fusion and compression** using **Principal Component Analysis (PCA)**. The system combines CT and MRI images into a single informative image while reducing storage requirements through image compression. It includes image registration, automatic PCA-based fusion, manual weight adjustment, and downloadable compressed outputs.
+A medical image fusion system that combines CT and MRI images into a single high-quality image using Principal Component Analysis (PCA) and Singular Value Decomposition (SVD). The project enhances diagnostic visualization by preserving complementary information from both imaging modalities while reducing computational complexity.
 
 ---
 
-# 📖 Overview
+## Overview
 
-Medical imaging techniques such as **Computed Tomography (CT)** and **Magnetic Resonance Imaging (MRI)** provide complementary diagnostic information. CT images highlight bone structures, while MRI images reveal soft tissues. Analyzing both images separately can be time-consuming for clinicians.
+Medical imaging often requires information from multiple modalities for accurate diagnosis. CT images provide detailed structural information, whereas MRI images capture soft tissue characteristics. Viewing these images separately can make analysis more challenging.
 
-This project performs **multimodal image fusion** using **Principal Component Analysis (PCA)** and **Singular Value Decomposition (SVD)** to combine CT and MRI images into a single fused image while preserving important anatomical details. The application also supports image compression to reduce storage size without significant quality loss.
-
----
-
-# 🚨 Problem Statement
-
-Medical imaging systems generate large volumes of image data, making storage, transmission, and analysis challenging. Doctors often need to examine multiple imaging modalities separately, increasing diagnostic complexity.
-
-This project addresses these challenges by:
-
-* Combining CT and MRI images into a single fused image.
-* Compressing fused images for efficient storage.
-* Preserving important diagnostic information.
-* Providing an interactive interface for medical image analysis.
+This project implements a hybrid PCA-SVD image fusion technique that integrates the strengths of both modalities into a single fused image. The proposed approach extracts significant image features using Singular Value Decomposition (SVD) and computes optimal fusion weights using Principal Component Analysis (PCA), producing an image with improved visual quality and reduced redundancy.
 
 ---
 
-# 🎯 Objectives
+## Features
 
-* Design a medical image fusion and compression system.
-* Apply Principal Component Analysis (PCA) for dimensionality reduction.
-* Register CT and MRI images before fusion.
-* Generate a high-quality fused medical image.
-* Reduce image storage requirements through compression.
-* Assist healthcare professionals with improved image visualization.
-
----
-
-# ✨ Features
-
-* 📤 Upload CT and MRI images
-* 🔄 Automatic image registration using OpenCV ECC
-* 🧠 PCA-based automatic fusion
-* 🎚️ Manual adjustment of CT and MRI contribution weights
-* 🗜️ JPEG compression with adjustable quality
-* 📊 Real-time file size comparison
-* 🖼️ Display original aligned and fused images
-* 💾 Download compressed fused image
-* 🌐 Interactive Streamlit web interface
+- Hybrid PCA-SVD based image fusion
+- CT and MRI image fusion
+- Image normalization before processing
+- Feature extraction using Singular Value Decomposition
+- Fusion weight computation using Principal Component Analysis
+- Automatic fused image generation
+- Fusion quality evaluation using PSNR and MSE
+- Simple and interactive Streamlit interface
 
 ---
 
-# ⚙️ Methodology
-
-1. Upload CT and MRI images.
-2. Resize and normalize the images.
-3. Perform image registration for anatomical alignment.
-4. Extract principal components using PCA.
-5. Compute fusion weights using Singular Value Decomposition (SVD).
-6. Generate the fused medical image.
-7. Compress the fused image using JPEG.
-8. Display and download the final compressed image.
-
----
-
-# 🏗️ System Architecture
+## System Workflow
 
 ```text
-CT Image          MRI Image
-     │                │
-     └──────► Image Preprocessing ◄──────┘
-                    │
-            Image Registration
-                    │
-          PCA + SVD Weight Calculation
-                    │
-             Medical Image Fusion
-                    │
-            JPEG Compression
-                    │
-      Display & Download Results
+Input CT Image + MRI Image
+            │
+            ▼
+     Image Preprocessing
+            │
+            ▼
+      Image Normalization
+            │
+            ▼
+      SVD Feature Extraction
+            │
+            ▼
+     PCA Weight Calculation
+            │
+            ▼
+        Image Fusion
+            │
+            ▼
+      Fused Medical Image
+            │
+            ▼
+ Performance Evaluation
+ (PSNR and MSE)
 ```
 
 ---
 
-# 🛠️ Tech Stack
+## Technology Stack
 
-| Component            | Technology                         |
-| -------------------- | ---------------------------------- |
-| Programming Language | Python                             |
-| User Interface       | Streamlit                          |
-| Image Processing     | OpenCV                             |
-| Numerical Computing  | NumPy                              |
-| Fusion Algorithm     | Principal Component Analysis (PCA) |
+| Category | Technology |
+|----------|------------|
+| Programming Language | Python |
+| User Interface | Streamlit |
+| Image Processing | OpenCV |
+| Numerical Computing | NumPy |
+| Algorithm | Principal Component Analysis (PCA) |
 | Matrix Decomposition | Singular Value Decomposition (SVD) |
 
 ---
 
+## Project Structure
 
-# 🚀 Installation
+```text
+Medical-Image-Fusion/
+│
+├── fusion.py
+├── fusion2.py
+├── code.py
+├── README.md
+├── LICENSE
+└── requirements.txt
+```
+
+---
+
+## Installation
 
 Clone the repository
 
 ```bash
-git clone https://github.com/Divyaramesh-gif/Medical-Image-Compression-and-Fusion-Using-PCA.git
+git clone https://github.com/yourusername/Medical-Image-Fusion.git
 ```
 
-Go to the project directory
+Navigate to the project folder
 
 ```bash
-cd Medical-Image-Compression-and-Fusion-Using-PCA
+cd Medical-Image-Fusion
 ```
 
-Install dependencies
+Install the required dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -122,69 +106,61 @@ pip install -r requirements.txt
 Run the application
 
 ```bash
-streamlit run src/app.py
+streamlit run fusion.py
 ```
 
 ---
 
-# 💻 Usage
+## Methodology
 
-1. Launch the Streamlit application.
-2. Upload a CT image.
-3. Upload an MRI image.
-4. Choose either:
+The proposed fusion framework follows these steps:
 
-   * Auto (PCA)
-   * Manual Weight Selection
-5. Adjust JPEG compression quality if required.
-6. View the fused medical image.
-7. Download the compressed fused image.
+1. Load CT and MRI images.
+2. Normalize image intensities.
+3. Apply Singular Value Decomposition (SVD) to extract significant image features.
+4. Compute optimal fusion weights using Principal Component Analysis (PCA).
+5. Generate the fused image by combining weighted features.
+6. Evaluate the quality of the fused image using PSNR and MSE.
 
 ---
 
-# 📈 Applications
+## Applications
 
-* Medical Image Fusion
-* Medical Image Compression
-* Clinical Decision Support
-* Radiology Image Analysis
-* Medical Imaging Research
-* Computer Vision in Healthcare
-* Medical Education
-
----
-
-# 🔮 Future Enhancements
-
-* Deep Learning-based Image Fusion (CNN)
-* Automatic Weight Optimization
-* Support for 3D Medical Images
-* DICOM File Support
-* Performance Evaluation using PSNR, SSIM, and MSE
-* Real-Time Clinical Deployment
-* Cloud-Based Medical Image Processing
+- Medical image analysis
+- Clinical diagnosis support
+- Radiology research
+- Medical image preprocessing
+- Healthcare AI research
+- Computer-aided diagnosis
 
 ---
 
-# 👥 Team
+## Future Enhancements
 
-**Divya R**
-**Harshmitha**
-**Samhita M**
-**Mukesh**
-
-**Team 10 • AIE-A**
-
-**Amrita Vishwa Vidyapeetham**
+- Support for PET, Ultrasound, and X-ray image fusion
+- Deep learning-based fusion techniques
+- Real-time image fusion
+- Multi-modal medical image support
+- GPU-accelerated processing
+- Additional image quality evaluation metrics
 
 ---
 
-# ⚠️ Disclaimer
+## Contributors
 
-This project is developed for **educational and research purposes only**. It is not intended to replace professional medical diagnosis or clinical decision-making.
+**Group 10**
+
+- Divya R
+- Harishmitha
+- M Samhita
+- Mukesh
+
+Amrita Vishwa Vidyapeetham  
+School of Artificial Intelligence
 
 ---
 
-# 📄 License
+## License
 
+This project is licensed under the MIT License. See the LICENSE file for more information.
 This project is licensed under the **MIT License**.
